@@ -111,6 +111,13 @@ public class XmlUserManager implements UserManager {
         DocumentBuilderFactory.newInstance();
     DocumentBuilder builder = null;
     try {
+      // Disable DOCTYPE declarations and external entity processing to prevent XXE (CWE-611)
+      docBuilderFactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      docBuilderFactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+      docBuilderFactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+      docBuilderFactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+      docBuilderFactory.setXIncludeAware(false);
+      docBuilderFactory.setExpandEntityReferences(false);
       builder = docBuilderFactory.newDocumentBuilder();
     } catch (final ParserConfigurationException e) {
       throw new IllegalArgumentException(

@@ -1,6 +1,7 @@
 <azkaban-users>
-  <user groups="azkaban" password="azkaban" roles="admin" username="azkaban"/>
-  <user password="metrics" roles="metrics" username="metrics"/>
+  <!-- IMPORTANT: Replace default passwords before deploying to any shared or production environment (CWE-798) -->
+  <user groups="azkaban" password="CHANGE_ME" roles="admin" username="azkaban"/>
+  <user password="CHANGE_ME" roles="metrics" username="metrics"/>
 
   <role name="admin" permissions="ADMIN"/>
   <role name="metrics" permissions="METRICS"/>
